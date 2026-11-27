@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Thay tọa độ trong chuỗi và tạo mã QR ngay trên trình duyệt.">
+  <title>Tạo QR tọa độ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Công cụ miễn phí</p>
+      <h1>Tạo QR tọa độ</h1>
+      <p class="intro">Nhập tên địa điểm và tọa độ. QR được tạo ngay trên thiết bị, không gửi dữ liệu đi nơi khác.</p>
+    </header>
+
+    <div class="tool-shell">
+      <form id="qr-form" novalidate>
+        <div class="field field-wide">
+          <label for="place">Tên địa điểm</label>
+          <input id="place" name="place" type="text" autocomplete="off" value="TRUONG-DAI-HOC-Y-DUOC-BUON-MA-THUOT" aria-describedby="place-help place-error">
+          <p class="help" id="place-help">Có thể nhập chữ, số và dấu gạch ngang.</p>
+          <p class="error" id="place-error" role="alert"></p>
+        </div>
+
+        <div class="coordinate-grid">
+          <div class="field">
+            <label for="latitude">Vĩ độ</label>
+            <input id="latitude" name="latitude" type="text" inputmode="decimal" autocomplete="off" value="12.6702204" aria-describedby="latitude-error">
+            <p class="error" id="latitude-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="longitude">Kinh độ</label>
+            <input id="longitude" name="longitude" type="text" inputmode="decimal" autocomplete="off" value="108.0397979" aria-describedby="longitude-error">
+            <p class="error" id="longitude-error" role="alert"></p>
+          </div>
+        </div>
+
+        <button class="primary" type="submit">Tạo mã QR</button>
+      </form>
+
+      <section id="result" aria-labelledby="result-title">
+        <div class="result-heading">
+          <div>
+            <h2 id="result-title">Mã QR</h2>
+            <p id="result-status" aria-live="polite">Sẵn sàng để tạo.</p>
+          </div>
+        </div>
+        <div id="qr-wrap" class="qr-wrap" hidden>
+          <div id="qrcode" aria-label="Mã QR vừa tạo"></div>
+        </div>
+        <div class="payload-block" hidden>
+          <span>Chuỗi đã mã hóa</span>
+          <output id="payload"></output>
+        </div>
+        <div class="actions" hidden>
+          <button id="download" class="secondary" type="button">Tải ảnh PNG</button>
+          <button id="copy" class="quiet" type="button">Sao chép chuỗi</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Không lưu dữ liệu. Không cần đăng nhập.</footer>
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
