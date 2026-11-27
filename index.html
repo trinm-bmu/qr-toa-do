@@ -17,6 +17,18 @@
 
     <div class="tool-shell">
       <form id="qr-form" novalidate>
+        <div class="field field-wide map-field">
+          <label for="maps-url">Link chia sẻ Google Maps</label>
+          <div class="inline-control">
+            <input id="maps-url" name="maps-url" type="url" inputmode="url" autocomplete="url" placeholder="https://maps.app.goo.gl/…" aria-describedby="maps-help maps-error">
+            <button id="resolve-map" class="secondary" type="button">Lấy tọa độ</button>
+          </div>
+          <p class="help" id="maps-help">Dán link chia sẻ từ Google Maps để điền tự động vĩ độ và kinh độ.</p>
+          <p class="error" id="maps-error" role="alert"></p>
+        </div>
+
+        <div class="divider" aria-hidden="true"><span>hoặc nhập thủ công</span></div>
+
         <div class="field field-wide">
           <label for="place">Tên địa điểm</label>
           <input id="place" name="place" type="text" autocomplete="off" value="TRUONG-DAI-HOC-Y-DUOC-BUON-MA-THUOT" aria-describedby="place-help place-error">

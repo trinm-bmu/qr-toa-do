@@ -49,7 +49,7 @@ Bề mặt phẳng, dùng viền để phân cấp. Chỉ khung công cụ có b
 Bo góc vừa phải: input 6px, nút 8px, khung 16px. Không dùng pill.
 
 ## Components
-Input có label hiện rõ, lỗi gắn với trường tương ứng. Nút chính tạo QR; nút phụ tải PNG và sao chép chuỗi. Mọi control có trạng thái focus-visible.
+Input có label hiện rõ, lỗi gắn với trường tương ứng. Trường Google Maps URL có nút lấy tọa độ, chỉ chấp nhận tên miền Google Maps. Nút chính tạo QR; nút phụ tải PNG và sao chép chuỗi. Mọi control có trạng thái focus-visible.
 
 ## Motion & Interaction
 ENERGY 1 / RHYTHM 1 / MOTION 1. Chỉ có hover, active và focus; tôn trọng prefers-reduced-motion.

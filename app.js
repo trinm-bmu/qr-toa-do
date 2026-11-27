@@ -2,6 +2,9 @@
   "use strict";
 
   const form = document.querySelector("#qr-form");
+  const mapsUrl = document.querySelector("#maps-url");
+  const mapsError = document.querySelector("#maps-error");
+  const resolveMapButton = document.querySelector("#resolve-map");
   const place = document.querySelector("#place");
   const latitude = document.querySelector("#latitude");
   const longitude = document.querySelector("#longitude");
@@ -56,6 +59,68 @@
     return `${place.value.trim()}-$${normalizedCoordinate(latitude.value)}$${normalizedCoordinate(longitude.value)}`;
   }
 
+  function coordinatesFromUrl(value) {
+    const decoded = decodeURIComponent(value);
+    const patterns = [
+      /[?&]q=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
+      /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/,
+      /!3d(-?\d+(?:\.\d+)?).*?!4d(-?\d+(?:\.\d+)?)/
+    ];
+    for (const pattern of patterns) {
+      const match = decoded.match(pattern);
+      if (match) return [match[1], match[2]];
+    }
+    return null;
+  }
+
+  function validGoogleMapsUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && ["maps.app.goo.gl", "maps.google.com", "www.google.com"].includes(url.hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  async function resolveGoogleMapsUrl() {
+    const value = mapsUrl.value.trim();
+    mapsError.textContent = "";
+    if (!validGoogleMapsUrl(value)) {
+      mapsError.textContent = "Dán một link chia sẻ Google Maps hợp lệ.";
+      mapsUrl.setAttribute("aria-invalid", "true");
+      mapsUrl.focus();
+      return;
+    }
+
+    resolveMapButton.setAttribute("aria-disabled", "true");
+    resolveMapButton.textContent = "Đang lấy…";
+    status.textContent = "Đang đọc tọa độ từ Google Maps.";
+    try {
+      let coordinates = coordinatesFromUrl(value);
+      if (!coordinates) {
+        const response = await fetch(`https://unshorten.me/json/${encodeURIComponent(value)}`);
+        if (!response.ok) throw new Error("resolve_failed");
+        const data = await response.json();
+        coordinates = coordinatesFromUrl(data.resolved_url || "");
+      }
+      if (!coordinates) throw new Error("coordinates_missing");
+      latitude.value = coordinates[0];
+      longitude.value = coordinates[1];
+      latitude.setAttribute("aria-invalid", "false");
+      longitude.setAttribute("aria-invalid", "false");
+      mapsUrl.setAttribute("aria-invalid", "false");
+      createQr();
+      status.textContent = "Đã lấy tọa độ và tạo QR.";
+    } catch {
+      mapsError.textContent = "Không đọc được tọa độ từ link này. Hãy thử lại hoặc nhập thủ công.";
+      mapsUrl.setAttribute("aria-invalid", "true");
+      status.textContent = "Không thể lấy tọa độ từ Google Maps.";
+    } finally {
+      resolveMapButton.removeAttribute("aria-disabled");
+      resolveMapButton.textContent = "Lấy tọa độ";
+    }
+  }
+
   function createQr() {
     if (!validate()) {
       status.textContent = "Kiểm tra lại các trường được đánh dấu.";
@@ -74,6 +139,15 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     createQr();
+  });
+
+  resolveMapButton.addEventListener("click", () => {
+    if (resolveMapButton.getAttribute("aria-disabled") !== "true") resolveGoogleMapsUrl();
+  });
+
+  mapsUrl.addEventListener("input", () => {
+    mapsError.textContent = "";
+    mapsUrl.setAttribute("aria-invalid", "false");
   });
 
   Object.entries(fields).forEach(([name, { input }]) => {
