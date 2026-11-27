@@ -98,7 +98,16 @@
       await navigator.clipboard.writeText(payload.textContent);
       status.textContent = "Đã sao chép chuỗi.";
     } catch {
-      status.textContent = "Không thể sao chép tự động. Hãy chọn chuỗi và sao chép thủ công.";
+      const fallback = document.createElement("textarea");
+      fallback.value = payload.textContent;
+      fallback.setAttribute("readonly", "");
+      fallback.style.position = "fixed";
+      fallback.style.opacity = "0";
+      document.body.append(fallback);
+      fallback.select();
+      const copied = document.execCommand("copy");
+      fallback.remove();
+      status.textContent = copied ? "Đã sao chép chuỗi." : "Không thể sao chép tự động. Hãy chọn chuỗi và sao chép thủ công.";
     }
   });
 
